@@ -75,18 +75,3 @@ jobs:
 
       - name: Exécuter les tests unitaires
         run: mvn test
-
-  deploy:
-    name: deploy
-    runs-on: ubuntu-24.04
-    needs: [build, test]
-
-    steps:
-      - name: Télécharger l'artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: helloworld-${{ env.DEPLOY_ENV }}
-
-      - name: Simuler le déploiement
-        run: |
-          echo "Déploiement de helloworld vers l'environnement ${{ env.DEPLOY_ENV }}"
